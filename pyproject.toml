@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rocm-warmcache"
+version = "0.1.0"
+description = "Ship MIOpen autotune results so consumer AMD GPUs skip the multi-minute cold-start kernel search"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Jeremiah Mackey" }]
+keywords = ["rocm", "miopen", "amd", "gpu", "comfyui", "pytorch", "kernel-cache", "gfx1151", "strix-halo"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Environment :: GPU",
+]
+# No hard runtime deps: torch/rocminfo are used opportunistically for arch
+# detection but the bundle capture/install path is pure-stdlib.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/JeremiahM37/rocm-warmcache"
+Issues = "https://github.com/JeremiahM37/rocm-warmcache/issues"
+
+[project.scripts]
+warmcache = "rocm_warmcache.cli:main"
+
+[tool.setuptools]
+packages = ["rocm_warmcache"]
