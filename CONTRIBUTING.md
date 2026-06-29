@@ -35,10 +35,15 @@ only — no models, no personal data. `warmcache capture` already restricts itse
 ## Dev setup
 
 ```bash
-pip install -e .
+pip install -e .                       # or run via: python3 -m rocm_warmcache.cli
 warmcache info
-python -m pytest        # once tests land
+python3 -m unittest discover -s tests  # stdlib only — no GPU, no pytest, no deps
 ```
 
-Keep the capture/install path pure-stdlib (no torch import) so it runs in minimal environments;
-torch/rocminfo are used only for opportunistic arch detection.
+The test suite runs against **virtual hardware** (`tests/virtualhw.py`): it fabricates the
+on-disk MIOpen/comgr layout for arbitrary arches + MIOpen builds in a temp `$HOME` and models the
+autotune behavior (a problem is "warm" iff a find-db record exists). That lets CI exercise
+detection, capture, install gating, find-db merge semantics, and cross-machine/multi-arch
+transplant deterministically without any AMD GPU. Keep capture/install pure-stdlib (no torch
+import) so the suite — and the tool — run in minimal environments; torch/rocminfo are used only
+for opportunistic arch detection.

@@ -73,9 +73,15 @@ def capture(out_path: Path, include_comgr: bool = True, note: str = "") -> dict:
 
 def read_manifest(bundle_path: Path) -> dict:
     with tarfile.open(bundle_path, "r:gz") as tar:
-        f = tar.extractfile("warmcache-manifest.json")
+        try:
+            f = tar.extractfile("warmcache-manifest.json")
+        except KeyError:
+            f = None
         if f is None:
-            raise RuntimeError("bundle has no warmcache-manifest.json")
+            raise RuntimeError(
+                f"{bundle_path} is not a warmcache bundle "
+                "(no warmcache-manifest.json)"
+            )
         return json.loads(f.read().decode())
 
 
