@@ -1,5 +1,15 @@
 {
   "schema": 1,
   "description": "Registry of community MIOpen warm-cache bundles, keyed by (arch, miopen_version).",
-  "bundles": []
+  "bundles": [
+    {
+      "file": "gfx1151-videovae-3.5.1.a5c657c866.tgz",
+      "arch": "gfx1151",
+      "miopen_version": "3.5.1.a5c657c866",
+      "workload": "video-VAE Conv3d decode (Wan2.2-style shapes)",
+      "find_db_bytes": 965,
+      "comgr": false,
+      "measured": "cold 363.3s -> warm 7.0s, torch 2.11.0+rocm7.13, Radeon 8060S (Strix Halo)"
+    }
+  ]
 }
